@@ -1,8 +1,8 @@
-const express = require('express');
-const app = express();
+var express = require('express');
+var router = express.Router();
 
 // Middleware para parsear JSON en las solicitudes
-app.use(express.json());
+router.use(express.json());
 
 // Productos
 const productos = [
@@ -12,29 +12,25 @@ const productos = [
 ];
 
 // Ruta para la Home (Obtener todos los productos)
-app.get('/home', function (req, res) {
+router.get('/', function (req, res) {
   res.json(productos);
 });
 
 // Ruta para Registro (No hay lógica de registro real, solo una respuesta)
-app.post('/registro', function (req, res) {
+router.post('/registro', function (req, res) {
   const { nombre, correo } = req.body;
   res.json({ mensaje: `Usuario ${nombre} registrado con correo ${correo}` });
 });
 
 // Ruta para Login (No hay lógica de login real, solo una respuesta)
-app.post('/login', function (req, res) {
+router.post('/login', function (req, res) {
   const { correo } = req.body;
   res.json({ mensaje: `Usuario con correo ${correo} ha iniciado sesión` });
 });
 
 // Manejo de rutas no encontradas
-app.use(function (req, res) {
+router.use(function (req, res) {
   res.status(404).json({ mensaje: 'Página no encontrada' });
 });
 
-// Iniciar el servidor
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Servidor Express escuchando en el puerto ${PORT}`);
-});
+module.exports = router;
