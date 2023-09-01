@@ -11,8 +11,9 @@ const productsSchema = mongoose.Schema ({
         required:[true, "El campo es obligatorio"],
         min:[0, "El campo debe ser mayor a cero"]
     },
-    code:{
-        type: Number,
+    code:{ 
+        type: String, 
+        unique: true 
     },
     description:String,
     category: {

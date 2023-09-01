@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+const jwt = require("jsonwebtoken");
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -10,6 +11,7 @@ var productsRouter = require("./routes/products");
 var categoriesRouter = require('./routes/categories');
 
 var app = express();
+app.set("secretKey","tpfinal");
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -25,6 +27,27 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/products', productsRouter);
 app.use('/categories', categoriesRouter);
+
+function verifyToken(req, res, next) {
+  const authHeader = req.headers["authorization"];
+  if (authHeader) {
+    const token = authHeader.split(" ")[1];
+    jwt.verify(token, req.app.get("secretKey"), function (error, payload) {
+      if (error) {
+        return res.status(401).json({ message: error.message });
+      } else {
+        console.log(payload);
+        next();
+        return;
+      }
+    });
+  } else {
+    return res.status(401).json({ message: "Token must be provided" });
+  }
+}
+
+app.verifyToken = verifyToken;
+
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

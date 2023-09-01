@@ -1,9 +1,8 @@
 var express = require('express');
 var router = express.Router();
+const categoriesController = require("../controllers/categoriesController");
 
-/* GET users listing. */
-router.get('/', function(req, res, next) {
-  res.send('respond with a category');
-});
+router.get("/", categoriesController.getAll);
+router.post("/add", categoriesController.addNew);
 
 module.exports = router;
